@@ -1,0 +1,44 @@
+// .SCSS FILE FOR MEDIA COMP
+
+.mediaAside {
+  //   border: 1px solid red;
+  //   background-color: whitesmoke;
+  padding: 10px;
+  //   height: 300px;
+  //   width: 100px;
+  border-radius: 10px;
+  position: absolute;
+  top: 15%;
+  right: 15px;
+}
+
+.iconMeida {
+  font-size: 40px;
+  background-color: white;
+  //   border: 1px solid #e4c2028a;
+  box-shadow: 2px 2px 2px #e4c2028a;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  //   color: whitesmoke;
+}
+
+.iconMeida:hover {
+  transform: scale(1.2);
+}
+
+.mediaList {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+// MEDIA Q TO HIDE MEDIA IN MOBILE
+@media screen and (max-width: 1200px) {
+  .mediaAside {
+    display: none;
+  }
+}

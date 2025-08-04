@@ -1,0 +1,166 @@
+// SCSS FILE
+
+.authFormContainer {
+  max-width: 1400px;
+  width: 100%;
+  //   border: 1px solid black;
+  margin: 10px auto;
+  //   height: 95vh;
+  height: 620px;
+  //   height: 100%;
+  padding: 10px;
+
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: space-evenly;
+
+  display: grid;
+  grid-template-columns: 40% auto;
+  gap: 10px;
+}
+
+.leftForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  box-shadow: 0px 2px 2px 2px #e4c102;
+  border: 1px solid whitesmoke;
+  position: relative;
+  border-radius: 10px;
+  //   width: 50%;
+}
+
+.logoApp {
+  //   border: 1px solid red;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+  gap: 10px;
+  width: 100%;
+}
+
+.quickSignIn {
+  border-bottom: 1px solid #e4c2028a;
+  width: 70%;
+
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardLoginQuick {
+  width: 80%;
+  border: 1px solid whitesmoke;
+  box-shadow: 0px 2px 2px 2px whitesmoke;
+  padding: 5px;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.iconEmail {
+  background-color: #e4c2028a;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.inputsForm {
+  //   border: 1px solid red;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.grpInput {
+  //   border: 1px solid black;
+  padding: 5px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.inputForm {
+  border: 1px solid #e4c2028a;
+  box-shadow: 0px 1px 1px 1px #e4c102;
+  border-radius: 10px;
+  width: 250px;
+  padding: 4px;
+  height: 40px;
+}
+
+.forgetPasswordP {
+  font-size: 12px;
+  margin: 3px;
+}
+
+.btnSignIn {
+  background-color: #e4c102;
+  padding: 5px;
+  width: 150px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dontHaveAccount {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 5px;
+  background-color: #e4c102;
+  border-bottom-left-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.rightContent {
+  // background-color: #e4c2028a;
+  border: 1px solid whitesmoke;
+  box-shadow: 2px 2px 2px whitesmoke;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .loginImgclass {
+    // width: 100%;
+    // height: 100%;
+  }
+}
+
+.imgCenter {
+  // width: 300px;
+  // height: 300px;
+  position: relative;
+}
+
+.pQ {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.4);
+  color: white;
+  padding: 5px;
+  font-size: 20px;
+}
