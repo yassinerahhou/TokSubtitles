@@ -1,339 +1,222 @@
-// SCSS FOOTER - Responsive
-.footerContainer {
+/* ===== TokSubtitles.com – Footer (modern, SEO, TikTok palette) ===== */
+
+.footer {
+  background: #fff;
+  border-top: 1px solid #f3f4f6;
+}
+
+.container {
   max-width: 1200px;
-  margin: 20px auto;
-  padding: 20px;
+  margin: 0 auto;
+  padding: 24px 16px;
 
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 30px;
+  display: grid;
+  grid-template-columns: 1.1fr 2fr;
+  gap: 28px;
 
-  border: 2px solid white;
-  box-shadow: 0px 2px 8px rgba(233, 201, 23, 0.3);
-  border-radius: 15px;
-  // background-color: rgba(209, 230, 28, 0.781);
-  backdrop-filter: blur(10px);
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
 }
 
-.footerLeft {
-  width: 45%;
-  padding: 10px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* Brand */
+.brandCol {
+  display: grid;
+  gap: 14px;
 }
 
-.logoFooter {
-  border-bottom: 2px solid #e4c102;
-  padding: 15px 10px;
-  text-align: center;
-}
-
-.logoImg {
-  width: auto;
-  height: auto;
-  max-width: 150px;
-}
-
-.socialMediaFooter {
-  padding: 10px 0;
-}
-
-.socialList {
-  display: flex;
+.brandRow {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-evenly;
-  width: 100%;
-  padding: 10px 0;
   gap: 10px;
 }
 
-.liSocial {
-  padding: 12px;
-  background-color: #e4c2028a;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 20px;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  color: #333;
-
-  &:hover {
-    transform: translateY(-3px) scale(1.1);
-    background-color: #e4c102;
-    color: white;
-    box-shadow: 0 8px 20px rgba(228, 193, 2, 0.4);
-  }
-}
-
-.footerRight {
-  padding: 10px;
-  width: 55%;
-  border-left: 2px solid #e4c102;
-  padding-left: 25px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.aboutAnimeSub {
-  padding: 20px;
-  background: linear-gradient(
-    135deg,
-    rgba(238, 205, 17, 0.842) 0%,
-    rgba(228, 194, 2, 0.05) 100%
-  );
+.logo {
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
-  border: 1px solid rgba(228, 194, 2, 0.2);
+  object-fit: cover;
 }
 
-.Ptext {
-  line-height: 1.6;
-  font-size: 14px;
-  color: #333;
-  margin: 0;
-}
-
-.spanWeb {
-  font-weight: 700;
-  // color: #e4c102;
+.brandName {
   font-size: 16px;
+  font-weight: 800;
+  color: #0a0a0a;
+}
+.brandDot {
+  color: #9ca3af;
 }
 
-.privacyLinks {
-  padding: 10px 0;
+.tagline {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-.ulPrivacy {
+/* Socials */
+.socialList {
+  list-style: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  gap: 15px;
-  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 6px 0 0 0;
 }
 
-.liPrivacy {
-  flex: 1;
-  text-align: center;
-}
+.iconBtn {
+  --accent: linear-gradient(135deg, #fe2c55, #25f4ee);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
 
-.footerLink {
-  color: #666;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  color: #111827;
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 5px;
-  transition: all 0.3s ease;
-  display: block;
-  font-weight: 500;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease, background 0.15s ease;
+}
+.iconBtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.iconBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.25);
+}
 
-  &:hover {
-    color: #e4c102;
-    background-color: rgba(228, 194, 2, 0.1);
-    transform: translateY(-1px);
+/* Links grid */
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.2fr;
+  gap: 18px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
   }
 }
 
-.rights {
-  padding: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: #888;
-  background-color: rgba(228, 194, 2, 0.05);
-  margin-top: 10px;
+.linkCol,
+.newsCol {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+}
+
+.colTitle {
+  margin: 0 0 10px 0;
+  font-weight: 800;
+  color: #111827;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.linkList a {
+  display: inline-block;
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 14px;
+  padding: 6px 6px;
   border-radius: 8px;
-  max-width: 1200px;
-  margin: 10px auto 0;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.linkList a:hover {
+  color: #0a0a0a;
+  background: #f7f7f9;
+  transform: translateX(2px);
 }
 
-// TABLET STYLES
-@media screen and (max-width: 1024px) {
-  .footerContainer {
-    max-width: 95%;
-    padding: 15px;
-    gap: 20px;
-  }
-
-  .footerLeft {
-    width: 40%;
-  }
-
-  .footerRight {
-    width: 60%;
-    padding-left: 20px;
-  }
-
-  .socialList {
-    gap: 8px;
-  }
-
-  .liSocial {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    padding: 10px;
-  }
+/* Newsletter */
+.newsForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 6px;
 }
 
-// MOBILE STYLES
-@media screen and (max-width: 768px) {
-  .footerContainer {
-    flex-direction: column;
-    gap: 25px;
-    padding: 20px 15px;
-    text-align: center;
-  }
+.newsInput {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.newsInput:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12);
+}
 
-  .footerLeft {
-    width: 100%;
-    order: 1;
-  }
+.newsBtn {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fe2c55, #25f4ee);
+  color: #0a0a0a;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(254, 44, 85, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.newsBtn:hover {
+  transform: translateY(-1px);
+}
 
-  .footerRight {
-    width: 100%;
-    border-left: none;
-    border-top: 2px solid #e4c102;
-    padding-left: 10px;
-    padding-top: 20px;
-    order: 2;
-  }
+.newsNote {
+  color: #6b7280;
+  font-size: 12px;
+  margin: 8px 2px 0;
+}
 
-  .logoFooter {
-    border-bottom: 2px solid #e4c102;
-    padding: 15px;
-    margin-bottom: 10px;
-  }
+/* Bottom bar */
+.bottomBar {
+  border-top: 1px solid #f3f4f6;
+  background: #fff;
+}
+.copy {
+  margin: 0;
+  text-align: center;
+  padding: 14px 10px;
+  color: #8891a1;
+  font-size: 12.5px;
+}
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 
-  .socialList {
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
   }
-
-  .liSocial {
-    width: 50px;
-    height: 50px;
-    font-size: 22px;
-  }
-
-  .aboutAnimeSub {
-    padding: 15px;
-    text-align: left;
-  }
-
-  .Ptext {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .ulPrivacy {
-    flex-direction: column;
-    gap: 10px;
-    align-items: stretch;
-  }
-
-  .liPrivacy {
-    text-align: center;
-    flex: none;
-  }
-
-  .footerLink {
-    padding: 12px;
-    font-size: 14px;
-    border: 1px solid rgba(228, 194, 2, 0.2);
-    border-radius: 8px;
-    background-color: rgba(228, 194, 2, 0.05);
-  }
-
-  .rights {
-    font-size: 13px;
-    padding: 12px;
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
   }
 }
 
-// SMALL MOBILE STYLES
-@media screen and (max-width: 480px) {
-  .footerContainer {
-    padding: 15px 10px;
-    gap: 20px;
-  }
-
-  .logoImg {
-    max-width: 120px;
-  }
-
-  .socialList {
-    gap: 12px;
-  }
-
-  .liSocial {
-    width: 45px;
-    height: 45px;
-    font-size: 20px;
-  }
-
-  .aboutAnimeSub {
-    padding: 12px;
-  }
-
-  .Ptext {
-    font-size: 14px;
-  }
-
-  .spanWeb {
-    font-size: 15px;
-  }
-
-  .footerLink {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .ulPrivacy {
-    gap: 8px;
-  }
-
-  .rights {
-    font-size: 11px;
-    padding: 10px;
-  }
-}
-
-// EXTRA SMALL MOBILE
-@media screen and (max-width: 360px) {
-  .footerContainer {
-    padding: 12px 8px;
-  }
-
-  .logoImg {
-    max-width: 100px;
-  }
-
-  .socialList {
-    gap: 10px;
-  }
-
-  .liSocial {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-  }
-
-  .Ptext {
-    font-size: 13px;
-  }
-
-  .footerLink {
-    font-size: 12px;
-    padding: 8px;
-  }
+/* Newsletter يتحط تحت */
+.newsCol {
+  grid-column: 1 / -1; // يخليه ياخد عرض كامل
+  margin-top: 12px;
 }

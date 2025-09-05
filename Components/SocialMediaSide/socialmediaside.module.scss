@@ -1,44 +1,103 @@
-// .SCSS FILE FOR MEDIA COMP
+/* ===== TokSubtitles.com Social rail (modern/glassy) ===== */
 
 .mediaAside {
-  //   border: 1px solid red;
-  //   background-color: whitesmoke;
-  padding: 10px;
-  //   height: 300px;
-  //   width: 100px;
-  border-radius: 10px;
-  position: absolute;
-  top: 15%;
-  right: 15px;
-}
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
 
-.iconMeida {
-  font-size: 40px;
-  background-color: white;
-  //   border: 1px solid #e4c2028a;
-  box-shadow: 2px 2px 2px #e4c2028a;
-  padding: 10px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-  //   color: whitesmoke;
-}
-
-.iconMeida:hover {
-  transform: scale(1.2);
+  /* hide on smaller screens (we’ll show share inside content instead) */
+  @media (max-width: 1024px) {
+    display: none;
+  }
 }
 
 .mediaList {
-  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-// MEDIA Q TO HIDE MEDIA IN MOBILE
-@media screen and (max-width: 1200px) {
-  .mediaAside {
-    display: none;
-  }
+/* icon button base */
+.iconBtn {
+  --ring: rgba(0, 0, 0, 0.18);
+  --accent: linear-gradient(135deg, #fe2c55, #25f4ee);
+
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  color: #111827;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease, background 0.15s ease;
+  position: relative; /* for tooltip */
+  outline: none;
+}
+
+.iconBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.iconBtn:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring), 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* subtle brand accent on hover */
+.iconBtn:hover::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  background: var(--accent);
+  opacity: 0.18;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+/* icon size */
+.icon {
+  font-size: 20px;
+}
+
+/* tooltip */
+.iconBtn[data-tip]::before {
+  content: attr(data-tip);
+  position: absolute;
+  right: 56px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  opacity: 0;
+  pointer-events: none;
+
+  background: #111827;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.iconBtn:hover[data-tip]::before,
+.iconBtn:focus-visible[data-tip]::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }

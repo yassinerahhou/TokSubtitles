@@ -1,116 +1,118 @@
-// import Image from "next/image";
-import styles from "./fontstylesection.module.scss";
-import { BsFileEarmarkFontFill } from "react-icons/bs";
+"use client";
 
+import styles from "./fontstylesection.module.scss";
 import { IoLanguageSharp } from "react-icons/io5";
 import { RiNumbersFill } from "react-icons/ri";
 import { MdHighQuality } from "react-icons/md";
-
-// import imageSubtitle from "@/public/peranime.PNG";
-import imageSubtitle from "@/public/peranime.webp";
-// import imageSubtitle2 from "@/public/peranime3.PNG";
-import imageSubtitle2 from "@/public/peranime3.webp";
-// import imageSubtitle3 from "@/public/peranime4.PNG";
-import imageSubtitle3 from "@/public/peranime4.webp";
-// import imageSubtitle4 from "@/public/peranime5.PNG";
-import imageSubtitle4 from "@/public/peranime5.webp";
-import CardSubtitle from "@/ReusableComponents/CardSubtitle";
-import CardInfoSub from "@/ReusableComponents/CardInfoSub";
+import { BsFileEarmarkFontFill } from "react-icons/bs";
 import { FaBusinessTime } from "react-icons/fa6";
+import CardInfoSub from "@/ReusableComponents/CardInfoSub";
 
-const FontStyleSection = () => {
-  const PerviewImages = [
-    {
-      textEp: "There is always only one truth!",
-      imageSubtitle: imageSubtitle,
-    },
+type Snippet = { label: "SRT" | "VTT" | "TXT"; content: string; note: string };
 
-    {
-      textEp: "هناك دائما حقيقة واحدة فقط!",
-      imageSubtitle: imageSubtitle2,
-    },
+const SRT = `1
+00:00:01,200 --> 00:00:03,000
+I'll protect you!
 
-    {
-      textEp: "真実は常に一つだけあります!",
-      imageSubtitle: imageSubtitle3,
-    },
+2
+00:00:03,200 --> 00:00:05,000
+Let's go!`;
 
-    {
-      textEp: "There is always only one truth!",
-      imageSubtitle: imageSubtitle4,
-    },
-  ];
+const VTT = `WEBVTT
 
-  const FontFeatures = [
+00:00:01.200 --> 00:00:03.000
+I'll protect you!
+
+00:00:03.200 --> 00:00:05.000
+Let's go!`;
+
+const TXT = `I'll protect you!
+Let's go!`;
+
+const previews: Snippet[] = [
+  { label: "SRT", content: SRT, note: "Best for editors (Premiere, CapCut…)" },
+  { label: "VTT", content: VTT, note: "Best for web players" },
+  { label: "TXT", content: TXT, note: "Plain transcript" },
+];
+
+export default function FontStyleSection() {
+  const features = [
     {
-      headline: "Customize Font & Background Color",
+      headline: "Export-ready files (SRT / VTT / TXT)",
       description:
-        "Adjust the font size, choose from various font families, and set a background color that suits your style.",
+        "Download clean subtitle files instantly — no re-encoding, no watermark. Import anywhere.",
       IconTag: BsFileEarmarkFontFill,
     },
     {
-      headline: "Multiple Languages",
+      headline: "Accurate timestamps",
       description:
-        "Select from a variety of languages to subtitle your anime episode in the language you prefer.",
-      IconTag: IoLanguageSharp,
-    },
-    {
-      headline: "Subtitle Accuracy Over 80%",
-      description:
-        "Enjoy subtitles with high accuracy, providing clear and understandable translations.",
+        "Timecodes preserved and aligned so captions stay perfectly in sync.",
       IconTag: RiNumbersFill,
     },
     {
-      headline: "High-Quality Video & Subtitles",
+      headline: "Multi-language detection",
       description:
-        "Get high-quality video along with an optional downloadable SRT subtitle file, which you can edit if needed.",
+        "Auto-detect spoken language and export in standard formats or plain text.",
+      IconTag: IoLanguageSharp,
+    },
+    {
+      headline: "Privacy-first",
+      description:
+        "We only process what you submit. Your files and captions remain under your control.",
       IconTag: MdHighQuality,
     },
   ];
 
   return (
-    <section className={styles.fontContainer}>
-      {/* HEADLINE ABOUT FONT */}
+    <section
+      className={styles.fontContainer}
+      aria-labelledby="subtitle-downloader-overview"
+    >
+      {/* SEO-friendly heading */}
       <div className={styles.HeadlineAboutFont}>
-        <h1 className={styles.h1Generate}>
-          Generate accurate subtitles automatically
-        </h1>
-        <p className={styles.tagline}>
-          <FaBusinessTime /> And Save Time
+        <h2 id="subtitle-downloader-overview" className={styles.h1Generate}>
+          TikTok Subtitle Downloader — Export SRT, VTT, or TXT
+        </h2>
+        <p
+          className={styles.tagline}
+          aria-label="Save time with automated subtitle extraction"
+        >
+          <FaBusinessTime /> Save time. Extract & download in seconds.
         </p>
       </div>
 
-      {/* Different Styles OF Fonts */}
+      {/* Previews + Features */}
       <div className={styles.DiffrentStyles}>
-        {/* LEFT EXAMPLE SHOWCASE */}
+        {/* LEFT: real format previews */}
         <div className={styles.leftShowEx}>
-          {PerviewImages.map((imageObj, index) => {
-            return (
-              <CardSubtitle
-                key={index}
-                ImageSr={imageObj.imageSubtitle}
-                textEp={imageObj.textEp}
-              />
-            );
-          })}
+          {previews.map((p) => (
+            <article key={p.label} className={styles.sampleCard}>
+              <header className={styles.sampleHeader}>
+                <span className={styles.sampleBadge}>{p.label}</span>
+                <span className={styles.sampleNote}>{p.note}</span>
+              </header>
+              <pre
+                className={styles.sampleCode}
+                aria-label={`${p.label} example`}
+              >
+                <code>{p.content}</code>
+              </pre>
+            </article>
+          ))}
         </div>
 
-        {/* FEATURE DESCRIPTION */}
+        {/* RIGHT: product benefits */}
         <div className={styles.aboutSubtitles}>
-          {FontFeatures.map((feature, index) => {
-            return (
-              <CardInfoSub
-                key={index}
-                headline={feature.headline}
-                description={feature.description}
-                IconTag={feature.IconTag}
-              />
-            );
-          })}
+          {features.map((f, i) => (
+            <CardInfoSub
+              key={i}
+              headline={f.headline}
+              description={f.description}
+              IconTag={f.IconTag}
+            />
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default FontStyleSection;
+}
